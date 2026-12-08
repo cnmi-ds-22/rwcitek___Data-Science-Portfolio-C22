@@ -64,32 +64,77 @@ pstree
 top
 ```
 
-### 6. Politely Terminate a Process (`rm` $\rightarrow$ `kill`)
+### 6. Send a Running Command to the Background (`&` and `bg`)
+If you start a long-running command in your terminal and want your prompt back without killing it:
+
+```bash
+# Start a long-running process in the background and display its job ID and PID
+sleep 1000 &
+
+# View the process table
+ps faux
+```
+
+1. Press **`Ctrl + z`** to pause the foreground process.
+2. Type **`bg`** to resume it in the background.
+
+```bash
+# Pause (freeze) the process
+sleep 1000  # press `Ctrl + z` to pause
+
+# Resume (unfreeze) the process into the background
+bg
+```
+
+
+### 7. Bring a Background Process Back to the Foreground (`fg`)
+If you have processes running in the background of your current terminal session, you can list them and pull one back to your active screen.
+
+```bash
+# List background job's job ID and name in the current terminal
+jobs
+
+# List background job's PID in the current terminal
+jobs -p
+
+# Bring job #1 back to the foreground
+fg %1
+```
+
+
+### 8. Politely Terminate a Process (`rm` $\rightarrow$ `kill`)
 When you run `kill <PID>`, you are sending the `SIGTERM` (Terminate) signal. This is like asking a program to save its work, clean up temporary files, and close gracefully.
 
 ```bash
 # Filesystem equivalent: rm file.txt
 kill 1234
+
+# Kill using the job ID
+kill %1
+
 ```
 
-### 7. Force-Kill an Unresponsive Process (`rm -f` $\rightarrow$ `kill -9`)
+### 9. Force-Kill an Unresponsive Process (`rm -f` $\rightarrow$ `kill -9`)
 If a program is frozen and ignoring polite requests to close, you send the `SIGKILL` (`-9`) signal. The Linux kernel immediately rips the process out of memory. Use this as a last resort, as it prevents the program from saving data.
 
 ```bash
 # Filesystem equivalent: rm -f locked_file.txt
 kill -9 1234
+
+# Force kill job #1
+kill -9 %1
 ```
 
-### 8. Kill Processes by Name (`rm *.log` $\rightarrow$ `pkill`)
+### 10. Kill Processes by Name (`rm *.log` $\rightarrow$ `pkill`)
 Looking up a PID just to kill it takes two steps. `pkill` lets you terminate processes directly by name—similar to using wildcards with `rm`.
 
 ```bash
 # Filesystem equivalent: rm firefox*
-pkill firefox
+pkill sleep 
 ```
-*(You can also force-kill by name using `pkill -9 firefox`.)*
 
-### 9. Reload a Process's Configuration (`touch` $\rightarrow$ `kill -HUP`)
+
+### 11. Reload a Process's Configuration (`touch` $\rightarrow$ `kill -HUP`)
 Unlike files, processes have a special signal called `SIGHUP` (Hang Up, signal `-1`). Many background services (like Nginx or SSH) interpret this not as "die," but as "reload your configuration files without dropping active connections."
 
 ```bash
@@ -97,7 +142,7 @@ Unlike files, processes have a special signal called `SIGHUP` (Hang Up, signal `
 kill -HUP 1234
 ```
 
-### 10. Pause and Resume a Process (Moving to a Holding Folder)
+### 12. Pause and Resume a Process (Moving to a Holding Folder)
 You can freeze a running process in place (stopping it from using any CPU while keeping it in memory) and unfreeze it later.
 
 ```bash
@@ -108,24 +153,7 @@ kill -STOP 1234
 kill -CONT 1234
 ```
 
-### 11. Send a Running Command to the Background (`&` and `bg`)
-If you start a long-running command in your terminal and want your prompt back without killing it:
 
-1. Press **`Ctrl + z`** to pause the foreground process.
-2. Type **`bg`** to resume it in the background.
-
-*(Alternatively, append `&` when launching it: `python3 script.py &`)*
-
-### 12. Bring a Background Process Back to the Foreground (`fg`)
-If you have processes running in the background of your current terminal session, you can list them and pull one back to your active screen.
-
-```bash
-# List background jobs in the current terminal
-jobs
-
-# Bring job #1 back to the foreground
-fg %1
-```
 
 ---
 
@@ -136,5 +164,5 @@ fg %1
 * **Stop:** `kill <PID>` (polite) | `kill -9 <PID>` (force) | `pkill <name>` (by name)
 
 ---
-** Generated entirely with Gemini using this prompt
+** Generated entirely with Gemini using this prompt and then modified
 > I'd like a tutorial about Linux processes, specifically comparing commands like `ps`, `pstree`, and `kill` to filesystem commands `ls`, `tree`, and `rm`.  Maybe about a dozen examples.
