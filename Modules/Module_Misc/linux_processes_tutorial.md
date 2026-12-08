@@ -1,6 +1,6 @@
 # Linux Processes: Managing Programs Like Files
 
-In Linux, the philosophy is *"everything is a file."* While processes are active, running programs in memory rather than static files on a disk, the mental model for managing them is nearly identical to managing files and directories.
+In Linux, the philosophy is *"everything is a file."* Although processes are active, running programs in memory rather than static files on a disk, the mental model for managing them is nearly identical to managing files and directories.
 
 If you already know how to use `ls`, `tree`, and `rm`, you already understand the basics of `ps`, `pstree`, and `kill`.
 
