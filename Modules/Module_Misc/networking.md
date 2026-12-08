@@ -2,6 +2,15 @@
 
 This guide covers 20 practical commands organized around hardware devices, MAC addresses, IP addresses, ports, and processes listening on sockets.
 
+## Setup
+
+On Ubuntu, be sure these packages are installed.
+
+```bash
+apt-get update
+apt-get install -y pciutils usbutils ethtool netcat-openbsd
+```
+
 ## 1. Hardware Devices & Drivers
 
 ### 1. List network interfaces via `ip`
